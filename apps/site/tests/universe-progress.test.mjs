@@ -44,6 +44,10 @@ test('coverage keeps adjacent releases distinct and every lab has a sourced exer
   assert.equal(releases.filter((release) => release.addition).length, 2)
   assert.equal(new Set(releases.map((release) => release.name)).size, releases.length)
   assert.equal(labs.length, 4)
+  assert.match((releases.find((release) => release.name === 'Issue artifacts')?.detail ?? ''), /Generally available since 10 Dec 2026/)
+  assert.match((releases.find((release) => release.name === 'Image generation & editing')?.detail ?? ''), /Generally available since 10 Dec 2026/)
+  assert.match(sources.artifactsGA.url, /2026-12-10-issue-artifacts-ga/)
+  assert.match(sources.imagesGA.url, /2026-12-10-image-generation-in-copilot-ga/)
   for (const lab of labs) {
     assert.ok(lab.steps.length >= 3 && lab.steps.length <= 5)
     for (const field of ['goal', 'prerequisites', 'warning', 'done', 'fallback', 'question', 'answer']) assert.ok(lab[field], `${lab.id}: ${field}`)
